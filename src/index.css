@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-void-black text-void-white font-body antialiased;
+}
+
+::selection {
+  @apply bg-void-gold/30 text-void-white;
+}
+
+.eyebrow {
+  @apply font-body text-[11px] tracking-widest2 uppercase text-void-gold;
+}
+
+.section-heading {
+  @apply font-display text-4xl sm:text-5xl md:text-6xl font-medium text-void-white leading-[1.05];
+}
+
+.container-void {
+  @apply mx-auto w-full max-w-[1400px] px-6 sm:px-10 lg:px-16;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-void-gold text-void-black text-sm tracking-[0.15em] uppercase font-medium
+  transition-all duration-500 ease-void hover:bg-void-amber;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 border border-void-white/30 text-void-white text-sm tracking-[0.15em] uppercase font-medium
+  transition-all duration-500 ease-void hover:border-void-gold hover:text-void-gold;
+}
+
+.input-void {
+  @apply bg-transparent border-b border-void-line text-void-white text-base py-2.5
+  focus:outline-none focus:border-void-gold transition-colors duration-300 placeholder:text-void-gray/60;
+}
+
+.focus-ring {
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-void-gold;
+}
+
+/* Thin scrollbar for admin panels */
+.admin-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.admin-scroll::-webkit-scrollbar-thumb {
+  background: #2a2723;
+  border-radius: 4px;
+}
